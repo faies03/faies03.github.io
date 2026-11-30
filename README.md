@@ -31,11 +31,11 @@ The production build is written to `dist/`.
 
 ## Deploy to GitHub Pages
 
-1. In [Faies3/Faies3.github.io](https://github.com/Faies3/Faies3.github.io), go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+1. In [faies03/faies03.github.io](https://github.com/faies03/faies03.github.io), go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
 2. Commit the source, `package-lock.json`, and `.github/workflows/deploy.yml`, then push to `main`. The workflow builds the site and publishes the static output. You can also run **Deploy to GitHub Pages** manually from the **Actions** tab.
-3. Check the workflow result in **Actions**, then open [faies3.github.io](https://faies3.github.io).
+3. Check the workflow result in **Actions**, then open [faies03.github.io](https://faies03.github.io).
 
-This is a GitHub user site served from the domain root. Astro sets `site` to `https://faies3.github.io` and leaves `base` unset.
+This is a GitHub user site served from the domain root. Astro sets `site` to `https://faies03.github.io` and leaves `base` unset.
 
 ## Deploy to Vercel
 
