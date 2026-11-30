@@ -1,0 +1,174 @@
+---
+import { profile } from '../data/profile';
+
+const [givenName, ...remainingNames] = profile.name.split(' ');
+const { headshot } = profile;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-inner">
+    <p class="eyebrow role">{profile.headline}</p>
+    <h1 id="hero-title" data-portrait-composition={headshot ? '' : undefined}>
+      <span class="name-plate">
+        <span class="name-line name-line-top">{givenName}</span>
+        {headshot && (
+          <span class="portrait-plane" aria-hidden="true">
+            <img class="portrait-cutout" src={headshot} alt="" fetchpriority="high" />
+          </span>
+        )}
+        <span class="name-line name-line-bottom">{remainingNames.join(' ')}</span>
+      </span>
+    </h1>
+    <p class="intro">{profile.intro}</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a class="button primary" href="#projects">View Projects</a>
+      <a class="button secondary" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const composition = document.querySelector<HTMLElement>('[data-portrait-composition]');
+
+  if (composition) {
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let hasScrolled = false;
+
+    const updateReveal = () => {
+      hasScrolled ||= window.scrollY >= 20;
+
+      if (!motion.matches) {
+        delete composition.dataset.reveal;
+        return;
+      }
+
+      const { top, bottom, height } = composition.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const visibleHeight = Math.max(0, Math.min(bottom, viewportHeight) - Math.max(top, 0));
+      const visibleFraction = visibleHeight / Math.min(height, viewportHeight);
+      const current = composition.dataset.reveal;
+
+      // Different reset and replay points keep the portrait settled during small scroll adjustments.
+      if ((!hasScrolled || visibleFraction <= .25) && current !== 'ready') {
+        composition.dataset.reveal = 'ready';
+      } else if (hasScrolled && visibleFraction >= .6 && current !== 'revealing') {
+        composition.dataset.reveal = 'revealing';
+      }
+    };
+
+    updateReveal();
+    window.addEventListener('scroll', updateReveal, { passive: true });
+    window.addEventListener('resize', updateReveal);
+    motion.addEventListener('change', updateReveal);
+  }
+</script>
+
+<style>
+  .hero {
+    background: var(--background);
+    text-align: center;
+  }
+
+  .hero-inner {
+    container-type: inline-size;
+    padding-block: clamp(2.25rem, 3.8vw, 3.25rem) clamp(2.75rem, 6vw, 5rem);
+  }
+
+  .role {
+    margin-bottom: clamp(.85rem, 2cqi, 1.25rem);
+  }
+
+  h1 {
+    --portrait-size: clamp(8.25rem, min(36cqi, 50svh), 22rem);
+    margin: 0 auto;
+    color: var(--text);
+    font-size: clamp(1.25rem, 15.5cqi, 9.75rem);
+    font-weight: 900;
+    line-height: .86;
+    letter-spacing: -.075em;
+  }
+
+  .name-plate {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template: auto var(--portrait-gap, .12em) auto / minmax(0, 1fr);
+    justify-items: center;
+    width: 100%;
+    padding-inline-end: .075em;
+    text-align: center;
+  }
+
+  [data-portrait-composition] .name-plate {
+    --portrait-gap: calc(var(--portrait-size) * .69);
+  }
+
+  .name-line {
+    grid-column: 1;
+    text-transform: uppercase;
+  }
+
+  .name-line-top {
+    grid-row: 1;
+  }
+
+  .name-line-bottom {
+    grid-row: 3;
+    z-index: 2;
+  }
+
+  @supports (-webkit-text-stroke: 1px white) {
+    .name-line {
+      color: var(--background);
+      -webkit-text-stroke: clamp(1px, .16cqi, 2px) var(--text);
+    }
+
+    .name-line-bottom {
+      color: color-mix(in srgb, var(--background) 83%, transparent);
+    }
+  }
+
+  .portrait-plane {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    pointer-events: none;
+    background: radial-gradient(ellipse min(24%, 15rem) 37% at 50% 51%,
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 100%);
+  }
+
+  .portrait-cutout {
+    display: block;
+    width: var(--portrait-size);
+    aspect-ratio: 1;
+    object-fit: contain;
+    mask-image: linear-gradient(#000 85%, transparent 100%);
+  }
+
+  .hero .intro {
+    max-width: 43rem;
+    margin: clamp(1.6rem, 3cqi, 2.25rem) auto 1.15rem;
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="ready"] .portrait-cutout {
+      transform: translateY(calc(var(--portrait-size) * .21));
+      opacity: .64;
+    }
+
+    [data-reveal="revealing"] .portrait-cutout {
+      transition: transform .65s cubic-bezier(.22, 1, .36, 1), opacity .5s ease-out;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .name-line {
+      color: CanvasText;
+      -webkit-text-stroke: 0;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import { profile } from '../data/profile';
+import '../styles/global.css';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const home = Astro.url.pathname === '/';
+const nav = ['Projects', 'Experience', 'Skills', 'Education', 'Contact'];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0D0C" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label={profile.name + ' home'}><span class="brand-mark" aria-hidden="true">F<span>.</span></span> {profile.name}</a>
+        <nav aria-label="Main navigation">
+          {nav.map((label) => (
+            <a class:list={[{ 'nav-contact': label === 'Contact' }]} href={`${home ? '' : '/'}#${label.toLowerCase()}`}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap flex flex-wrap items-center justify-between gap-4">
+        <span>{profile.name}</span>
+        <div class="flex gap-5">
+          <a href={profile.links.github}>GitHub</a>
+          <a href={profile.links.linkedin}>LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

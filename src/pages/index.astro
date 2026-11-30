@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProjectMark from '../components/ProjectMark.astro';
+import { profile } from '../data/profile';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const { email, github, linkedin, resume } = profile.links;
+---
+<Base title={`${profile.name} | ${profile.headline}`} description={`${profile.name} · ${profile.headline}. Explore machine learning and data analysis case studies.`}>
+  <Hero />
+  <section class="wrap section projects" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Featured projects</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      {projects.map(({ id, data }) => (
+        <article class="project-card">
+          <div class="card-top">
+            <ProjectMark theme={data.theme} />
+            <time>{data.date}</time>
+          </div>
+          <p class="eyebrow">{data.category}</p>
+          <h3>{data.title}</h3>
+          <p class="project-summary">{data.summary}</p>
+          <ul class="tags" aria-label="Tools used">{data.tools.map((tool) => <li>{tool}</li>)}</ul>
+          <a class="case-link" href={`/projects/${id}/`} aria-label={`Read case study: ${data.title}`}>Read case study</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section split" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <div class="timeline">
+      {profile.experience.map(({ title, organization, period, summary }) => (
+        <article>
+          <p class="eyebrow">{period}</p>
+          <h3>{title}</h3>
+          <p class="organization">{organization}</p>
+          <p>{summary}</p>
+        </article>
+      ))}
+      <div class="programs">
+        <h3>Virtual Programs</h3>
+        <p>{profile.programs.provider} · {profile.programs.date}</p>
+        <ul>{profile.programs.titles.map((program) => <li>{program}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section split" id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div class="grid gap-3 sm:grid-cols-2">
+      {Object.entries(profile.skills).map(([category, tools]) => (
+        <div class="skill-card">
+          <h3>{category}</h3>
+          <ul class="tags">{tools.map(tool => <li>{tool}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section split" id="education" aria-labelledby="education-title">
+    <h2 id="education-title">Education</h2>
+    <div class="timeline">
+      {profile.education.map(({ title, institution, period }) => (
+        <article>
+          <p class="eyebrow">{period}</p>
+          <h3>{title}</h3>
+          <p class="organization">{institution}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section" id="contact" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <h2 id="contact-title">Get in touch</h2>
+      <a class="email" href={`mailto:${email}`}>{email}</a>
+      <div class="flex flex-wrap gap-3">
+        <a class="button secondary" href={github}>GitHub</a>
+        <a class="button secondary" href={linkedin}>LinkedIn</a>
+        {resume && <a class="button secondary" href={resume} download>Download résumé</a>}
+      </div>
+    </div>
+  </section>
+</Base>
