@@ -7,20 +7,19 @@
 
 :root {
   color-scheme: dark;
-  --background: #0B0D0C;
-  --panel: #141713;
-  --panel-hover: #1b2016;
-  --line: #343b30;
-  --text: #F5F5EF;
-  --muted: #bdc3b6;
-  --accent: #C6FF00;
-  --accent-hover: #dbff61;
-  --accent-line: #657b30;
-  --accent-surface: #242d13;
+  --background: #000000;
+  --panel: #110c19;
+  --panel-hover: #1c1229;
+  --line: #38294b;
+  --text: #ffffff;
+  --muted: #a8a5b0;
+  --accent: #c896ff;
+  --accent-line: #805aa8;
+  --accent-surface: #221333;
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--background); color: var(--text); line-height: 1.65; }
+body { isolation: isolate; background: var(--background); color: var(--text); line-height: 1.65; }
 ::selection { background: var(--accent); color: var(--background); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
@@ -39,8 +38,8 @@ body { background: var(--background); color: var(--text); line-height: 1.65; }
 h1, h2, h3 { line-height: 1.12; font-weight: 750; letter-spacing: -.035em; }
 .intro { max-width: 39rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.16rem); margin-bottom: 1.6rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .6rem 1rem; border: 1px solid transparent; border-radius: .48rem; font-weight: 660; font-size: .94rem; transition: background-color .18s, border-color .18s; }
-.primary { background: var(--accent); color: var(--background); }
-.primary:hover { background: var(--accent-hover); }
+.primary { background: var(--text); color: var(--background); }
+.primary:hover { background: #e5e7eb; }
 .secondary { border-color: var(--line); background: var(--panel); }
 .secondary:hover { border-color: var(--accent); background: var(--panel-hover); }
 .section { border-top: 1px solid var(--line); padding-block: clamp(2.6rem, 6vw, 5rem); scroll-margin-top: 1rem; }
@@ -101,3 +100,9 @@ h3 { font-size: clamp(1.2rem, 2.6vw, 1.65rem); }
   .project-card:hover, .project-card:focus-within { transform: none; }
 }
 
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body { cursor: url('/arrow-cursor.png') 2 2, auto; }
+  a[href], button:enabled { cursor: pointer; }
+  input, textarea, [contenteditable="true"] { cursor: text; }
+}

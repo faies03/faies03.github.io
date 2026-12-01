@@ -63,8 +63,15 @@ const { headshot } = profile;
 </script>
 
 <style>
+  @font-face {
+    font-family: 'Barlow Condensed';
+    src: url('/fonts/barlow-condensed-extrabold.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+  }
+
   .hero {
-    background: var(--background);
     text-align: center;
   }
 
@@ -78,13 +85,14 @@ const { headshot } = profile;
   }
 
   h1 {
-    --portrait-size: clamp(8.25rem, min(36cqi, 50svh), 22rem);
+    --portrait-size: clamp(9.5rem, min(43cqi, 56svh), 26rem);
     margin: 0 auto;
-    color: var(--text);
+    color: var(--accent);
+    font-family: 'Barlow Condensed', 'Arial Narrow', var(--font-sans);
     font-size: clamp(1.25rem, 15.5cqi, 9.75rem);
-    font-weight: 900;
+    font-weight: 800;
     line-height: .86;
-    letter-spacing: -.075em;
+    letter-spacing: -.04em;
   }
 
   .name-plate {
@@ -119,7 +127,7 @@ const { headshot } = profile;
   @supports (-webkit-text-stroke: 1px white) {
     .name-line {
       color: var(--background);
-      -webkit-text-stroke: clamp(1px, .16cqi, 2px) var(--text);
+      -webkit-text-stroke: clamp(1px, .16cqi, 2px) var(--accent);
     }
 
     .name-line-bottom {
@@ -155,13 +163,19 @@ const { headshot } = profile;
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .portrait-cutout {
+      filter: grayscale(1);
+    }
+
     [data-reveal="ready"] .portrait-cutout {
       transform: translateY(calc(var(--portrait-size) * .21));
       opacity: .64;
     }
 
     [data-reveal="revealing"] .portrait-cutout {
-      transition: transform .65s cubic-bezier(.22, 1, .36, 1), opacity .5s ease-out;
+      filter: grayscale(0);
+      transition: transform .65s cubic-bezier(.22, 1, .36, 1), opacity .5s ease-out,
+        filter .65s ease-in-out;
     }
   }
 
