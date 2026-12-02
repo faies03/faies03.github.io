@@ -15,7 +15,7 @@ export const profile: Profile = {
   name: 'Muhammed Faies P P',
   headline: 'Python Trainer & MCA Student',
   headshot: '/headshot-cutout.webp',
-  intro: 'I’m Muhammed Faies, a Python trainer currently pursuing my MCA at Mar Athanasius College. I’m interested in AI, machine learning, and backend engineering. My projects explore how to turn raw data into clear findings and evaluate models with care.',
+  intro: 'I teach Python and explore machine learning through hands-on projects. I’m also interested in backend engineering.',
   interests: ['AI', 'Machine learning', 'Backend engineering'],
   links: {
     email: 'faiesmhd03@gmail.com',

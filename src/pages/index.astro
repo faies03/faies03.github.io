@@ -11,22 +11,39 @@ const { email, github, linkedin, resume } = profile.links;
 <Base title={`${profile.name} | ${profile.headline}`} description={`${profile.name} · ${profile.headline}. Explore machine learning and data analysis case studies.`}>
   <Hero />
   <section class="wrap section projects" id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">Featured projects</h2>
-    <div class="grid gap-5 md:grid-cols-2">
-      {projects.map(({ id, data }) => (
-        <article class="project-card">
-          <div class="card-top">
-            <ProjectMark theme={data.theme} />
-            <time>{data.date}</time>
-          </div>
-          <p class="eyebrow">{data.category}</p>
-          <h3>{data.title}</h3>
+    <div class="sketch-layer" aria-hidden="true"><canvas></canvas></div>
+    <h2 id="projects-title">Selected work</h2>
+    {projects.map(({ id, data }) => (
+      <article class="project-row">
+        <div>
+          <p class="eyebrow">{data.category} · {data.date}</p>
+          <h3><a class="project-link" href={`/projects/${id}/`}>{data.title}</a></h3>
           <p class="project-summary">{data.summary}</p>
           <ul class="tags" aria-label="Tools used">{data.tools.map((tool) => <li>{tool}</li>)}</ul>
-          <a class="case-link" href={`/projects/${id}/`} aria-label={`Read case study: ${data.title}`}>Read case study</a>
-        </article>
-      ))}
-    </div>
+          <a class="case-link project-link" href={`/projects/${id}/`} aria-label={`Read case study: ${data.title}`}>Read case study</a>
+        </div>
+        <div class:list={['project-preview', !data.visuals?.length && `project-art project-art-${data.theme}`]}>
+          {data.visuals?.[0] ? (
+            <img src={data.visuals[0].src} alt={data.visuals[0].alt} loading="lazy" />
+          ) : (
+            <ProjectMark theme={data.theme} />
+          )}
+        </div>
+      </article>
+    ))}
+    <article class="project-row">
+      <div>
+        <p class="eyebrow">Concept preview</p>
+        <h3>TaskFlow API</h3>
+        <p class="project-summary">A Flask API concept for creating tasks, setting due dates, and filtering tasks by status.</p>
+        <p class="planned-stack"><strong>Planned stack</strong> <span>Python · Flask · SQLAlchemy</span></p>
+      </div>
+      <figure class="project-preview api-preview">
+        <figcaption>Example response</figcaption>
+        <p><code><strong>GET</strong> /tasks?status=open</code></p>
+        <pre><code>{JSON.stringify([{ id: 1, title: 'Write API docs', due_date: '2026-12-15', status: 'open' }], null, 2)}</code></pre>
+      </figure>
+    </article>
   </section>
   <section class="wrap section split" id="experience" aria-labelledby="experience-title">
     <h2 id="experience-title">Experience</h2>
@@ -81,3 +98,137 @@ const { email, github, linkedin, resume } = profile.links;
     </div>
   </section>
 </Base>
+
+<script>
+  import { mountSketchTrail } from '../scripts/sketch-trail';
+
+  const projects = document.querySelector<HTMLElement>('#projects');
+  if (projects) mountSketchTrail(projects);
+</script>
+
+<style>
+  .projects { position: relative; isolation: isolate; }
+  .sketch-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+  .sketch-layer canvas { position: absolute; left: 0; top: 0; max-width: none; }
+
+  .projects h2 {
+    margin-bottom: clamp(1rem, 3vw, 2.25rem);
+    color: #ede3ff;
+    font: 800 clamp(3.5rem, 9vw, 8rem)/.9 'Barlow Condensed', 'Arial Narrow', var(--font-sans);
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+  }
+
+  .project-row {
+    align-items: center;
+    padding-block: clamp(1.75rem, 4vw, 3.5rem);
+    border-color: var(--accent-line);
+  }
+
+  .project-row h3 {
+    max-width: 19ch;
+    margin-block: .45rem .75rem;
+    font-size: clamp(1.85rem, 4vw, 3.55rem);
+    text-wrap: balance;
+  }
+
+  .project-summary { max-width: 48ch; }
+
+  .project-art {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: clamp(10rem, 19vw, 15rem);
+    border-color: var(--accent-line);
+    background: radial-gradient(ellipse at center, #2c1740, var(--panel) 75%);
+  }
+
+  .project-art::before,
+  .project-art::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+  }
+
+  .project-art-heart::before {
+    background-image: linear-gradient(#c896ff23 1px, transparent 1px),
+      linear-gradient(90deg, #c896ff23 1px, transparent 1px);
+    background-size: 1.4rem 1.4rem;
+    background-position: center;
+    mask-image: radial-gradient(ellipse, #000 25%, transparent 85%);
+  }
+
+  .project-art-heart::after {
+    background: radial-gradient(ellipse 30% 45%, #c896ff24, transparent);
+  }
+
+  .project-art-flight::before {
+    background: repeating-radial-gradient(circle at center, #c896ff30 0 1px, transparent 1px 1.8rem);
+    mask-image: radial-gradient(ellipse, #000 35%, transparent 90%);
+  }
+
+  .project-art-flight::after {
+    inset: -50%;
+    background: linear-gradient(transparent 48%, #c896ff38 48% 48.3%, #c896ff14 48.3% 51.7%, #c896ff38 51.7% 52%, transparent 52%);
+    transform: rotate(-28deg);
+  }
+
+  .project-art :global(.project-mark) {
+    width: auto;
+    border: 0;
+    background: transparent;
+    color: #ede3ff;
+  }
+
+  .project-art :global(.project-mark svg) {
+    width: clamp(5.25rem, 9vw, 7.75rem);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0 .65rem #c896ff9c);
+    transition: filter .25s ease;
+  }
+
+  .project-row:focus-within .project-art :global(svg) {
+    filter: drop-shadow(0 0 1rem #c896ff);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-row:hover .project-art :global(svg) {
+      filter: drop-shadow(0 0 1rem #c896ff);
+    }
+  }
+
+  .api-preview {
+    gap: .65rem;
+    border-color: var(--accent-line);
+    padding: 0;
+    background: #0b0711;
+  }
+
+  .api-preview figcaption {
+    width: 100%;
+    padding: .65rem 1rem;
+    border-bottom: 1px solid var(--line);
+    border-radius: .7rem .7rem 0 0;
+    background: var(--accent-surface);
+    color: #ede3ff;
+    font-family: var(--font-mono);
+  }
+
+  .api-preview p,
+  .api-preview pre {
+    width: calc(100% - 2rem);
+    margin: 0 1rem;
+  }
+
+  .api-preview p {
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .api-preview strong { color: #ede3ff; }
+  .api-preview pre { padding-bottom: .85rem; color: var(--muted); }
+</style>

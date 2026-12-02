@@ -45,22 +45,26 @@ h1, h2, h3 { line-height: 1.12; font-weight: 750; letter-spacing: -.035em; }
 .section { border-top: 1px solid var(--line); padding-block: clamp(2.6rem, 6vw, 5rem); scroll-margin-top: 1rem; }
 h2 { font-size: clamp(1.9rem, 4vw, 3.15rem); }
 .projects h2 { margin-bottom: 1.6rem; }
-.project-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); transition: border-color .18s, background-color .18s, transform .18s; }
-.project-card:hover, .project-card:focus-within { border-color: var(--accent-line); background: var(--panel-hover); transform: translateY(-3px); }
-.card-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.35rem; }
-.card-top time { color: var(--muted); font: .875rem var(--font-mono); }
+.project-row { display: grid; gap: 1.25rem; align-items: start; padding-block: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--line); }
+.project-preview { display: grid; justify-items: start; align-content: center; min-width: 0; min-height: 8rem; padding: 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); }
+.project-preview img { max-width: 100%; height: auto; }
+.planned-stack { color: var(--muted); }
+.planned-stack strong { display: block; color: var(--text); font-size: .875rem; }
+.api-preview p { margin-top: .5rem; color: var(--accent); }
+.api-preview figcaption { color: var(--muted); font-size: .875rem; }
+.api-preview pre { max-width: 100%; margin-top: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.api-preview code { font: .875rem/1.5 var(--font-mono); overflow-wrap: anywhere; }
 .project-mark { display: grid; place-items: center; width: 3.2rem; aspect-ratio: 1; border-radius: .7rem; }
 .project-mark.heart { color: var(--accent); background: var(--accent-surface); }
 .project-mark.flight { color: var(--accent); border: 1px solid var(--accent-line); }
 h3 { font-size: clamp(1.2rem, 2.6vw, 1.65rem); }
-.project-card h3, .timeline h3 { margin-block: .35rem .55rem; }
+.project-row h3, .timeline h3 { margin-block: .35rem .55rem; }
 .project-summary { color: var(--muted); margin-bottom: 1rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tags li { border: 1px solid var(--line); border-radius: .4rem; padding: .18rem .52rem; color: var(--muted); font-size: .875rem; }
-.project-card .tags { margin-top: auto; }
 .case-link { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: .3em; font-weight: 650; }
-.case-link:hover { color: var(--accent-hover); }
-.project-card .case-link { margin-top: 1.25rem; }
+.case-link:hover { color: #ede3ff; }
+.project-row .case-link { margin-top: 1.25rem; }
 .split { display: grid; gap: 1.65rem; }
 .timeline { display: grid; gap: 1.75rem; }
 .timeline article { position: relative; padding-left: 1.2rem; border-left: 1px solid var(--line); }
@@ -75,21 +79,24 @@ h3 { font-size: clamp(1.2rem, 2.6vw, 1.65rem); }
 .site-footer { padding-block: 1.35rem; border-top: 1px solid var(--line); }
 .study { max-width: 56rem; padding-block: clamp(2.5rem, 7vw, 5rem); }
 .study .back { margin-bottom: 2rem; }
+.study-panel { background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.15rem, 4vw, 3rem); }
 .study header .eyebrow { margin-top: 1.25rem; }
 .study h1 { font-size: clamp(2.45rem, 7vw, 5.1rem); margin-block: .65rem 1rem; }
-.study .tools-heading { font-size: 1.05rem; margin-bottom: .65rem; }
-.study-content { border-top: 1px solid var(--line); margin-top: 2.25rem; padding-top: 2rem; max-width: 45rem; color: var(--muted); }
+.study-content .tools-heading { font-size: 1.05rem; margin-bottom: .65rem; }
+.study-content { max-width: 45rem; color: var(--muted); }
 .study-content h2 { color: var(--text); font-size: clamp(1.55rem, 4vw, 2.1rem); margin-bottom: 1rem; }
 .study-content p + p, .study-content figure + figure { margin-top: 1rem; }
 .study-content strong { color: var(--text); }
 .study-content section { margin-top: 2rem; }
-.study-content ul { list-style: disc; padding-left: 1.35rem; }
+.study-content ul:not(.tags) { list-style: disc; padding-left: 1.35rem; }
 .study-content a { color: var(--accent); text-decoration: underline; }
 .study-content img { width: 100%; height: auto; border-radius: .7rem; }
 .study-content figcaption { margin-top: .45rem; font-size: .9rem; }
 
 @media (min-width: 48rem) {
+  .project-row { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; }
   .split { grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr); gap: 2rem; }
+  #experience { grid-template-columns: minmax(max-content, 1fr) minmax(0, 3fr); }
 }
 @media (max-width: 30rem) {
   .wrap { width: calc(100% - 2rem); }
@@ -97,12 +104,36 @@ h3 { font-size: clamp(1.2rem, 2.6vw, 1.65rem); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .project-card:hover, .project-card:focus-within { transform: none; }
 }
 
 
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  body { cursor: url('/arrow-cursor.png') 2 2, auto; }
-  a[href], button:enabled { cursor: pointer; }
+  body { cursor: url('/cursors/arrow.svg') 3 3, auto; }
+  a[href], button { cursor: pointer; }
   input, textarea, [contenteditable="true"] { cursor: text; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects { cursor: auto; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .projects { cursor: url('/cursors/pencil.svg') 3 3, auto; }
+  .projects .project-link[href] {
+    cursor: url('/cursors/pencil.svg') 3 3, pointer;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .project-link {
+    background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+    box-decoration-break: clone;
+    padding-bottom: .13em;
+  }
+
+  .project-link:hover {
+    background-size: 100% 1px;
+    text-decoration-color: transparent;
+    transition: background-size 250ms ease-out;
+  }
 }

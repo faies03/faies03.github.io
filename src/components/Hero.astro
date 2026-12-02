@@ -77,17 +77,17 @@ const { headshot } = profile;
 
   .hero-inner {
     container-type: inline-size;
-    padding-block: clamp(2.25rem, 3.8vw, 3.25rem) clamp(2.75rem, 6vw, 5rem);
+    padding-block: clamp(1.5rem, 2.2vw, 2rem) clamp(2.75rem, 6vw, 5rem);
   }
 
   .role {
-    margin-bottom: clamp(.85rem, 2cqi, 1.25rem);
+    margin-bottom: .8rem;
   }
 
   h1 {
-    --portrait-size: clamp(9.5rem, min(43cqi, 56svh), 26rem);
+    --portrait-size: clamp(9.5rem, min(49cqi, 30svh), 22rem);
     margin: 0 auto;
-    color: var(--accent);
+    color: #ede3ff;
     font-family: 'Barlow Condensed', 'Arial Narrow', var(--font-sans);
     font-size: clamp(1.25rem, 15.5cqi, 9.75rem);
     font-weight: 800;
@@ -98,6 +98,7 @@ const { headshot } = profile;
   .name-plate {
     position: relative;
     isolation: isolate;
+    overflow: clip;
     display: grid;
     grid-template: auto var(--portrait-gap, .12em) auto / minmax(0, 1fr);
     justify-items: center;
@@ -107,7 +108,7 @@ const { headshot } = profile;
   }
 
   [data-portrait-composition] .name-plate {
-    --portrait-gap: calc(var(--portrait-size) * .69);
+    --portrait-gap: calc(var(--portrait-size) * .87);
   }
 
   .name-line {
@@ -122,26 +123,17 @@ const { headshot } = profile;
   .name-line-bottom {
     grid-row: 3;
     z-index: 2;
-  }
-
-  @supports (-webkit-text-stroke: 1px white) {
-    .name-line {
-      color: var(--background);
-      -webkit-text-stroke: clamp(1px, .16cqi, 2px) var(--accent);
-    }
-
-    .name-line-bottom {
-      color: color-mix(in srgb, var(--background) 83%, transparent);
-    }
+    color: var(--accent);
   }
 
   .portrait-plane {
     position: absolute;
-    inset: 0;
+    grid-area: 2 / 1;
+    inset: 0 0 auto;
+    height: calc(var(--portrait-size) * 1.12);
     z-index: 1;
     display: grid;
-    place-items: center;
-    overflow: clip;
+    place-items: start center;
     pointer-events: none;
     background: radial-gradient(ellipse min(24%, 15rem) 37% at 50% 51%,
       color-mix(in srgb, var(--accent) 15%, transparent),
@@ -153,12 +145,13 @@ const { headshot } = profile;
     width: var(--portrait-size);
     aspect-ratio: 1;
     object-fit: contain;
+    margin-top: calc(var(--portrait-size) * -.045);
     mask-image: linear-gradient(#000 85%, transparent 100%);
   }
 
   .hero .intro {
     max-width: 43rem;
-    margin: clamp(1.6rem, 3cqi, 2.25rem) auto 1.15rem;
+    margin: 1rem auto .9rem;
     text-wrap: pretty;
   }
 
@@ -168,7 +161,7 @@ const { headshot } = profile;
     }
 
     [data-reveal="ready"] .portrait-cutout {
-      transform: translateY(calc(var(--portrait-size) * .21));
+      transform: translateY(calc(var(--portrait-size) * .11));
       opacity: .64;
     }
 
@@ -182,7 +175,6 @@ const { headshot } = profile;
   @media (forced-colors: active) {
     .name-line {
       color: CanvasText;
-      -webkit-text-stroke: 0;
     }
   }
 </style>
