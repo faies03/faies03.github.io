@@ -15,7 +15,7 @@ const { email, github, linkedin, resume } = profile.links;
     <h2 id="projects-title">Selected work</h2>
     {projects.map(({ id, data }) => (
       <article class="project-row">
-        <div>
+        <div class="project-copy">
           <p class="eyebrow">{data.category} · {data.date}</p>
           <h3><a class="project-link" href={`/projects/${id}/`}>{data.title}</a></h3>
           <p class="project-summary">{data.summary}</p>
@@ -32,7 +32,7 @@ const { email, github, linkedin, resume } = profile.links;
       </article>
     ))}
     <article class="project-row">
-      <div>
+      <div class="project-copy">
         <p class="eyebrow">Concept preview</p>
         <h3>TaskFlow API</h3>
         <p class="project-summary">A Flask API concept for creating tasks, setting due dates, and filtering tasks by status.</p>
@@ -65,9 +65,9 @@ const { email, github, linkedin, resume } = profile.links;
   </section>
   <section class="wrap section split" id="skills" aria-labelledby="skills-title">
     <h2 id="skills-title">Skills</h2>
-    <div class="grid gap-3 sm:grid-cols-2">
+    <div class="skill-list">
       {Object.entries(profile.skills).map(([category, tools]) => (
-        <div class="skill-card">
+        <div class="skill-row">
           <h3>{category}</h3>
           <ul class="tags">{tools.map(tool => <li>{tool}</li>)}</ul>
         </div>
@@ -107,42 +107,66 @@ const { email, github, linkedin, resume } = profile.links;
 </script>
 
 <style>
-  .projects { position: relative; isolation: isolate; }
+  .projects {
+    position: relative;
+    isolation: isolate;
+  }
   .sketch-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
   .sketch-layer canvas { position: absolute; left: 0; top: 0; max-width: none; }
 
   .projects h2 {
     margin-bottom: clamp(1rem, 3vw, 2.25rem);
-    color: #ede3ff;
+    color: var(--text);
     font: 800 clamp(3.5rem, 9vw, 8rem)/.9 'Barlow Condensed', 'Arial Narrow', var(--font-sans);
     letter-spacing: -.025em;
     text-transform: uppercase;
   }
 
   .project-row {
-    align-items: center;
-    padding-block: clamp(1.75rem, 4vw, 3.5rem);
-    border-color: var(--accent-line);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.2rem, 3vw, 3rem);
+    align-items: stretch;
+    padding-block: clamp(1.65rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--line);
   }
 
+  .project-copy { min-width: 0; }
+
   .project-row h3 {
-    max-width: 19ch;
-    margin-block: .45rem .75rem;
-    font-size: clamp(1.85rem, 4vw, 3.55rem);
+    max-width: 22ch;
+    margin-block: .55rem .7rem;
+    font-size: clamp(1.8rem, 3.3vw, 3.4rem);
     text-wrap: balance;
   }
 
   .project-summary { max-width: 48ch; }
 
+  @media (min-width: 48rem) {
+    .project-row { flex-direction: row; align-items: center; }
+    .project-copy { flex: 3 1 0; }
+    .project-preview { flex: 2 1 0; }
+  }
+
+  .skill-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .55rem 1.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .skill-row:first-child { padding-top: 0; border-top: 0; }
+  .skill-row h3 { flex: 0 1 11rem; font-size: 1.08rem; }
+  .skill-row .tags { flex: 1 1 17rem; }
+
   .project-art {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    display: grid;
-    place-items: center;
+    align-items: center;
     min-height: clamp(10rem, 19vw, 15rem);
-    border-color: var(--accent-line);
-    background: radial-gradient(ellipse at center, #2c1740, var(--panel) 75%);
   }
 
   .project-art::before,
@@ -154,81 +178,72 @@ const { email, github, linkedin, resume } = profile.links;
   }
 
   .project-art-heart::before {
-    background-image: linear-gradient(#c896ff23 1px, transparent 1px),
-      linear-gradient(90deg, #c896ff23 1px, transparent 1px);
-    background-size: 1.4rem 1.4rem;
-    background-position: center;
-    mask-image: radial-gradient(ellipse, #000 25%, transparent 85%);
-  }
-
-  .project-art-heart::after {
-    background: radial-gradient(ellipse 30% 45%, #c896ff24, transparent);
+    background: linear-gradient(90deg, transparent, #b9a8fa48, transparent) center / 100% 1px no-repeat;
   }
 
   .project-art-flight::before {
-    background: repeating-radial-gradient(circle at center, #c896ff30 0 1px, transparent 1px 1.8rem);
+    background: repeating-radial-gradient(circle at center, #b9a8fa30 0 1px, transparent 1px 1.8rem);
     mask-image: radial-gradient(ellipse, #000 35%, transparent 90%);
   }
 
   .project-art-flight::after {
     inset: -50%;
-    background: linear-gradient(transparent 48%, #c896ff38 48% 48.3%, #c896ff14 48.3% 51.7%, #c896ff38 51.7% 52%, transparent 52%);
+    background: linear-gradient(transparent 48%, #b9a8fa38 48% 48.3%, #b9a8fa14 48.3% 51.7%, #b9a8fa38 51.7% 52%, transparent 52%);
     transform: rotate(-28deg);
   }
 
   .project-art :global(.project-mark) {
-    width: auto;
-    border: 0;
-    background: transparent;
-    color: #ede3ff;
+    color: var(--text);
   }
 
   .project-art :global(.project-mark svg) {
     width: clamp(5.25rem, 9vw, 7.75rem);
     height: auto;
     overflow: visible;
-    filter: drop-shadow(0 0 .65rem #c896ff9c);
+    filter: drop-shadow(0 0 .65rem #b9a8fa9c);
     transition: filter .25s ease;
   }
 
   .project-row:focus-within .project-art :global(svg) {
-    filter: drop-shadow(0 0 1rem #c896ff);
+    filter: drop-shadow(0 0 1rem #b9a8fa);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .project-row:hover .project-art :global(svg) {
-      filter: drop-shadow(0 0 1rem #c896ff);
+      filter: drop-shadow(0 0 1rem #b9a8fa);
     }
   }
 
   .api-preview {
     gap: .65rem;
-    border-color: var(--accent-line);
-    padding: 0;
-    background: #0b0711;
   }
 
   .api-preview figcaption {
     width: 100%;
-    padding: .65rem 1rem;
-    border-bottom: 1px solid var(--line);
-    border-radius: .7rem .7rem 0 0;
-    background: var(--accent-surface);
-    color: #ede3ff;
+    color: var(--text);
     font-family: var(--font-mono);
   }
 
   .api-preview p,
   .api-preview pre {
-    width: calc(100% - 2rem);
-    margin: 0 1rem;
+    margin: 0;
   }
 
-  .api-preview p {
-    padding-bottom: .6rem;
-    border-bottom: 1px solid var(--line);
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .projects h2 {
+        animation: work-heading-in linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 30%;
+      }
+
+      @keyframes work-heading-in {
+        from { opacity: .35; transform: translateY(.3em); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
   }
 
-  .api-preview strong { color: #ede3ff; }
-  .api-preview pre { padding-bottom: .85rem; color: var(--muted); }
+  .api-preview strong { color: var(--text); }
+  .api-preview pre { color: var(--muted); }
 </style>

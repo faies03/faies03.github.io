@@ -7,7 +7,6 @@ interface Particle {
 }
 
 const pointerRadius = 200;
-const linkDistanceSquared = 20_000;
 const codeSize = 7;
 const backendSnippets = [
   ['@app.get("/health")', 'def health(): return {"ok": True}'],
@@ -66,7 +65,7 @@ export function mountParticleField(canvas: HTMLCanvasElement) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const hover = matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
   const style = getComputedStyle(canvas);
-  const codeColor = style.getPropertyValue('--accent').trim();
+  const accentColor = style.getPropertyValue('--accent').trim();
   const codeFont = `${codeSize}px ${style.getPropertyValue('--font-mono').trim()}`;
   let fragments: { x: number; y: number; left: number; text: string; opacity: number }[] = [];
   let particles: Particle[] = [];
@@ -104,24 +103,7 @@ export function mountParticleField(canvas: HTMLCanvasElement) {
       }
     }
 
-    for (const [index, particle] of particles.entries()) {
-      const nearPointer = pointer && Math.hypot(particle.x - pointer.x, particle.y - pointer.y) < pointerRadius;
-      for (let next = index + 1; next < particles.length; next++) {
-        const other = particles[next];
-        const distance = (particle.x - other.x) ** 2 + (particle.y - other.y) ** 2;
-        if (distance >= linkDistanceSquared) continue;
-        const highlighted = nearPointer ||
-          (pointer && Math.hypot(other.x - pointer.x, other.y - pointer.y) < pointerRadius);
-        context.strokeStyle = highlighted ? '#fff' : '#c896ff';
-        context.globalAlpha = (1 - distance / linkDistanceSquared) * (highlighted ? 0.65 : 0.28);
-        context.beginPath();
-        context.moveTo(particle.x, particle.y);
-        context.lineTo(other.x, other.y);
-        context.stroke();
-      }
-    }
-
-    context.fillStyle = '#bf80ff';
+    context.fillStyle = accentColor;
     context.globalAlpha = 0.8;
     for (const particle of particles) {
       context.beginPath();
@@ -130,7 +112,7 @@ export function mountParticleField(canvas: HTMLCanvasElement) {
     }
 
     // Reveal stationary code through the particle field as the pointer passes.
-    context.fillStyle = codeColor;
+    context.fillStyle = accentColor;
     const reveal = step > 0 && hover.matches;
     const decay = Math.exp(-step / 7);
     for (const fragment of fragments) {

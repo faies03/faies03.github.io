@@ -14,8 +14,8 @@ interface Profile {
 export const profile: Profile = {
   name: 'Muhammed Faies P P',
   headline: 'Python Trainer & MCA Student',
-  headshot: '/headshot-cutout.webp',
-  intro: 'I teach Python and explore machine learning through hands-on projects. I’m also interested in backend engineering.',
+  headshot: '/hero-editorial-cutout.webp',
+  intro: 'Exploring AI, machine learning, and backend engineering.',
   interests: ['AI', 'Machine learning', 'Backend engineering'],
   links: {
     email: 'faiesmhd03@gmail.com',
