@@ -1,11 +1,3 @@
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-}
-
 const pointerRadius = 200;
 const codeSize = 7;
 const backendSnippets = [
@@ -58,7 +50,7 @@ const backendSnippets = [
   ['from collections import Counter', 'totals = Counter(task_states)'],
 ];
 
-export function mountParticleField(canvas: HTMLCanvasElement) {
+export function mountCodeBackground(canvas: HTMLCanvasElement) {
   const context = canvas.getContext('2d');
   if (!context) return;
 
@@ -68,7 +60,6 @@ export function mountParticleField(canvas: HTMLCanvasElement) {
   const accentColor = style.getPropertyValue('--accent').trim();
   const codeFont = `${codeSize}px ${style.getPropertyValue('--font-mono').trim()}`;
   let fragments: { x: number; y: number; left: number; text: string; opacity: number }[] = [];
-  let particles: Particle[] = [];
   let pointer: { x: number; y: number } | null = null;
   let width = 0;
   let height = 0;
@@ -79,50 +70,16 @@ export function mountParticleField(canvas: HTMLCanvasElement) {
     if (!context) return;
     context.clearRect(0, 0, width, height);
 
-    for (const particle of particles) {
-      if (pointer && step) {
-        const dx = particle.x - pointer.x;
-        const dy = particle.y - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance > 0 && distance < pointerRadius) {
-          const push = (1 - distance / pointerRadius) * 5 * step;
-          particle.x += dx / distance * push;
-          particle.y += dy / distance * push;
-        }
-      }
-
-      particle.x += particle.vx * step;
-      particle.y += particle.vy * step;
-      if (particle.x < 0 || particle.x > width) {
-        particle.vx = particle.x < 0 ? Math.abs(particle.vx) : -Math.abs(particle.vx);
-        particle.x = Math.max(0, Math.min(width, particle.x));
-      }
-      if (particle.y < 0 || particle.y > height) {
-        particle.vy = particle.y < 0 ? Math.abs(particle.vy) : -Math.abs(particle.vy);
-        particle.y = Math.max(0, Math.min(height, particle.y));
-      }
-    }
-
-    context.fillStyle = accentColor;
-    context.globalAlpha = 0.8;
-    for (const particle of particles) {
-      context.beginPath();
-      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      context.fill();
-    }
-
-    // Reveal stationary code through the particle field as the pointer passes.
     context.fillStyle = accentColor;
     const reveal = step > 0 && hover.matches;
     const decay = Math.exp(-step / 7);
     for (const fragment of fragments) {
       const distanceSquared = pointer ? (fragment.x - pointer.x) ** 2 + (fragment.y - pointer.y) ** 2 : Infinity;
-      const target = Math.max(0, 1 - distanceSquared / (pointerRadius ** 2)) * .45;
+      const target = Math.max(0, 1 - distanceSquared / (pointerRadius ** 2)) * .58;
       fragment.opacity = reveal
         ? target + (fragment.opacity - target) * decay
         : 0;
-      if (fragment.opacity < .01) continue;
-      context.globalAlpha = fragment.opacity;
+      context.globalAlpha = .22 + fragment.opacity;
       context.fillText(fragment.text, fragment.left, fragment.y);
     }
     context.globalAlpha = 1;
@@ -151,13 +108,6 @@ export function mountParticleField(canvas: HTMLCanvasElement) {
       }
     }
 
-    particles = Array.from({ length: Math.min(260, Math.ceil(width * height / 9000)) }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: Math.random() * 0.4 - 0.2,
-      vy: Math.random() * 0.4 - 0.2,
-      radius: 1 + Math.random() * 2,
-    }));
     draw(0);
   }
 

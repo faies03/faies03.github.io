@@ -39,19 +39,19 @@ const nav = ['Projects', 'Experience', 'Skills', 'Education', 'Contact'];
         </div>
       </div>
     </footer>
-    <canvas class="particle-field" aria-hidden="true"></canvas>
+    <canvas class="code-background" aria-hidden="true"></canvas>
   </body>
 </html>
 
 <script>
-  import { mountParticleField } from '../scripts/particle-field';
+  import { mountCodeBackground } from '../scripts/code-background';
 
-  const particleField = document.querySelector<HTMLCanvasElement>('.particle-field');
-  if (particleField) mountParticleField(particleField);
+  const codeBackground = document.querySelector<HTMLCanvasElement>('.code-background');
+  if (codeBackground) mountCodeBackground(codeBackground);
 </script>
 
 <style>
-  .particle-field {
+  .code-background {
     position: fixed;
     inset: 0;
     z-index: -1;
